@@ -3,6 +3,8 @@ message: "If you use TYLER, please cite it as below."
 title: "TYLER: climate emulation along any warming pathway"
 type: software
 version: 1.0.0
+doi: 10.5281/zenodo.25018400
+date-released: 2026-12-09
 license: MIT
 repository-code: "https://github.com/crp94/tyler"
 url: "https://tyler.eunice-erc.eu/"

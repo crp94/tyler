@@ -1,5 +1,7 @@
 # TYLER: climate emulation along any warming pathway
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25018400.svg)](https://doi.org/10.5281/zenodo.25018400) [![PyPI](https://img.shields.io/pypi/v/tyler-emulator)](https://pypi.org/project/tyler-emulator/) [![tests](https://github.com/crp94/tyler/actions/workflows/test.yml/badge.svg)](https://github.com/crp94/tyler/actions/workflows/test.yml)
+
 TYLER turns an annual global-mean temperature (GMT) pathway into country-level climate indicators
 (hot days, heatwaves, temperature and precipitation extremes, drought duration, …), including for
 **overshoot pathways** that rise above a warming level and come back down.
@@ -116,7 +118,7 @@ pytest
 
 ## Citing
 
-If you use TYLER, please cite the software (see [CITATION.cff](CITATION.cff)); if
+If you use TYLER, please cite the software ([doi:10.5281/zenodo.25018400](https://doi.org/10.5281/zenodo.25018400); see [CITATION.cff](CITATION.cff)); if
 you use the dataset, cite the data record as well.
 
 ## Licence
