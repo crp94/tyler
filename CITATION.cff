@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use TYLER, please cite the software and the paper."
+message: "If you use TYLER, please cite it as below."
 title: "TYLER: climate emulation along any warming pathway"
 type: software
 version: 1.0.0
@@ -29,17 +29,3 @@ authors:
     given-names: Massimo
     orcid: "https://orcid.org/0000-0001-5069-4707"
     affiliation: "Politecnico di Milano; CMCC Foundation; RFF-CMCC European Institute on Economics and the Environment"
-preferred-citation:
-  type: article
-  title: "TYLER: Climate emulation along any warming pathway"
-  journal: "Environmental Data Science"
-  status: submitted
-  authors:
-    - family-names: Rodriguez-Pardo
-      given-names: Carlos
-    - family-names: Mastropietro
-      given-names: Marta
-    - family-names: Emmerling
-      given-names: Johannes
-    - family-names: Tavoni
-      given-names: Massimo

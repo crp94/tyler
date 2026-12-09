@@ -13,7 +13,6 @@ TYLER also fits **closed-form surrogates** (small differentiable functions of GM
 history) and exports them as GAMS models, so integrated assessment models (IAMs) can use the
 indicators inside their solvers.
 
-- Paper: Rodriguez-Pardo, Mastropietro, Emmerling & Tavoni, *TYLER: Climate emulation along any warming pathway* (Environmental Data Science, under review)
 - Web explorer, no installation needed: <https://tyler.eunice-erc.eu/>
 - Dataset: country indicators of 10 CMIP6 models (ISIMIP3b), see [docs/data.md](docs/data.md)
 
@@ -117,7 +116,7 @@ pytest
 
 ## Citing
 
-If you use TYLER, please cite the paper and the software (see [CITATION.cff](CITATION.cff)); if
+If you use TYLER, please cite the software (see [CITATION.cff](CITATION.cff)); if
 you use the dataset, cite the data record as well.
 
 ## Licence
