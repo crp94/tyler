@@ -1,0 +1,97 @@
+# ISIMIP3b bias-adjusted CMIP6, country level, 51 indicators (set `isimip3b_country51`).
+# Ingest config for the raw country tables of the TYLER data record (`tyler fetch-data --what raw`):
+#
+#   tyler ingest --format isimip3b --data-config isimip3b_country51 --weight area      --out <dir>
+#   tyler ingest --format isimip3b --data-config isimip3b_country51 --weight popstatic --out <dir>
+#
+# `--data-dir` defaults to <TYLER data dir>/raw. "popstatic" pairs the historical population-weighted
+# file with the projection file weighted by static 2015 population.
+# Four corrupted Decembers in the source simulations were patched before aggregation; the affected
+# rows are listed below as `approximate` (kept, not masked) and appear in _qc_report.csv as
+# kind == "approximate". Expected NaN (reported only): HW* in 2100 for Southern-Hemisphere countries,
+# and uninhabited territories in the population-weighted files.
+
+[isimip3b]
+format = "isimip3b"
+weight = "area"                       # "area" | "pop" | "popstatic"
+indicator_set = "isimip3b_country51"
+region_level = "country"
+hist_pattern = "isimip_bins_and_spei_hist_country_{weight}_weight_*_final.csv"
+proj_pattern = "isimip_bins_and_spei_proj_country_{weight}_weight_*_final.csv"
+qc_bin_sums = true
+unknown_columns = "error"
+
+[scenario_aliases]
+"ssp534-over" = "ssp534"
+
+# --- rows flagged as approximate (patched corrupted Decembers; see the data README) -------------------
+# precipitation extremes in the patched year (December P = analog fill from the previous December)
+[[approximate]]
+model = "EC_EARTH3"
+scenario = "hist"
+years = [1927]
+indicators = ["RX1", "RX", "PEXT", "PEXT_rob_ref", "CWD"]
+note = "December precip analog-filled"
+[[approximate]]
+model = "UK_ESM1"
+scenario = "ssp245"
+years = [2096]
+indicators = ["RX1", "RX", "PEXT", "PEXT_rob_ref", "CWD"]
+note = "December precip analog-filled"
+[[approximate]]
+model = "IPSL_CM6A"
+scenario = "ssp245"
+years = [2096]
+indicators = ["RX1", "RX", "PEXT", "PEXT_rob_ref", "CWD"]
+note = "December precip analog-filled"
+[[approximate]]
+model = "MIRO_C6"
+scenario = "ssp585"
+years = [2096]
+indicators = ["RX1", "RX", "PEXT", "PEXT_rob_ref", "CWD"]
+note = "December precip 61% analog-filled"
+# SPEI-6 windows ending Dec-May include the patched month
+[[approximate]]
+model = "EC_EARTH3"
+scenario = "hist"
+years = [1927, 1928]
+indicators = ["spei_6_dur_x"]
+note = "SPEI-6 window includes patched December"
+[[approximate]]
+model = "UK_ESM1"
+scenario = "ssp245"
+years = [2096, 2097]
+indicators = ["spei_6_dur_x"]
+note = "SPEI-6 window includes patched December"
+[[approximate]]
+model = "IPSL_CM6A"
+scenario = "ssp245"
+years = [2096, 2097]
+indicators = ["spei_6_dur_x"]
+note = "SPEI-6 window includes patched December"
+[[approximate]]
+model = "MIRO_C6"
+scenario = "ssp585"
+years = [2096, 2097]
+indicators = ["spei_6_dur_x"]
+note = "SPEI-6 window includes patched December"
+# whole-month December temperature interpolated (EC_EARTH3 tasmax/tas, UK_ESM1 tas, MIRO_C6 tasmax/tas):
+# December day-to-day variability smoothed out
+[[approximate]]
+model = "EC_EARTH3"
+scenario = "hist"
+years = [1927]
+indicators = ["TVAR", "SIGMA2", "TXX", "HW", "HW3"]
+note = "December temperature interpolated"
+[[approximate]]
+model = "UK_ESM1"
+scenario = "ssp245"
+years = [2096]
+indicators = ["TVAR", "SIGMA2", "TXX", "HW", "HW3"]
+note = "December temperature interpolated"
+[[approximate]]
+model = "MIRO_C6"
+scenario = "ssp585"
+years = [2096]
+indicators = ["TVAR", "SIGMA2", "TXX", "HW", "HW3"]
+note = "December temperature interpolated"

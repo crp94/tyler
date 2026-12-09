@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use TYLER, please cite the software and the paper."
+title: "TYLER: climate emulation along any warming pathway"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/crp94/tyler"
+url: "https://tyler.eunice-erc.eu/"
+keywords:
+  - climate emulation
+  - climate extremes
+  - temperature overshoot
+  - integrated assessment models
+  - CMIP6
+authors:
+  - family-names: Rodriguez-Pardo
+    given-names: Carlos
+    orcid: "https://orcid.org/0000-0001-6121-7738"
+    affiliation: "Politecnico di Milano; CMCC Foundation; RFF-CMCC European Institute on Economics and the Environment"
+  - family-names: Mastropietro
+    given-names: Marta
+    orcid: "https://orcid.org/0000-0002-3083-9494"
+    affiliation: "Politecnico di Milano; CMCC Foundation; RFF-CMCC European Institute on Economics and the Environment"
+  - family-names: Emmerling
+    given-names: Johannes
+    orcid: "https://orcid.org/0000-0003-0916-9913"
+    affiliation: "CMCC Foundation; RFF-CMCC European Institute on Economics and the Environment"
+  - family-names: Tavoni
+    given-names: Massimo
+    orcid: "https://orcid.org/0000-0001-5069-4707"
+    affiliation: "Politecnico di Milano; CMCC Foundation; RFF-CMCC European Institute on Economics and the Environment"
+preferred-citation:
+  type: article
+  title: "TYLER: Climate emulation along any warming pathway"
+  journal: "Environmental Data Science"
+  status: submitted
+  authors:
+    - family-names: Rodriguez-Pardo
+      given-names: Carlos
+    - family-names: Mastropietro
+      given-names: Marta
+    - family-names: Emmerling
+      given-names: Johannes
+    - family-names: Tavoni
+      given-names: Massimo

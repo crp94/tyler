@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# TYLER
+.tyler_spline_cache/
+.tyler_content_sha256.json
+*.mmap
+notebooks/*_out/
+surrogate_out/
+gams_smoke/
+
+# notebook outputs
+notebooks/surrogate_out/
+notebooks/*.csv
+notebooks/my_run/

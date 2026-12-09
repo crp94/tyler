@@ -1,0 +1,764 @@
+# ISIMIP3b bias-adjusted CMIP6, country level, CORRECTED delivery of 2026-11-02 (data/isimip3b/README.txt):
+# 51 indicators = the 24 of isimip3b_country24 + 27 annual indices (TM ... HW3_rob_ref).
+# Definitions from the producer README. dtm = 0.5*(tasmin+tasmax); tas = ISIMIP 24-h mean.
+# pooled = false: near-duplicates (W of WD, P_above_50 of PRb_gt50, PWT ~ RR on wet days), annual
+# polynomial sums (T_POLY1..4) and robustness variants (PEXT/HW/HW3 *_rob_ref): they stay in the
+# store and per-indicator tables but do not enter the equal-weight pooled "ALL" averages.
+# model_relative (per-model thresholds/calibration): spei_6_dur_x, PEXT*, HW*.
+# HW* are NaN in 2100 for Southern-Hemisphere cells (no 2101 data): reported, not masked.
+# Generated from isimip3b_country24.toml + isimip3b_country_annual.toml (scratch generator).
+
+[set]
+name = "isimip3b_country51"
+description = "ISIMIP3b bias-adjusted CMIP6, country level (2026-11-02 delivery): temperature and precipitation day-count bins, Tmax classes and exceedances, annual temperature aggregates, variability and polynomial terms, precipitation totals/intensity/extremes, heatwave degree-days and SPEI-6 extreme-drought duration."
+days_tolerance = 0.5
+
+[[indicator]]
+key = "TM5_ltm10"
+label = "Days with daily mean temperature below -10 °C"
+short_label = "Tmean < -10 °C"
+family = "temperature_bins"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+partition = "TM5"
+definition = "days/yr with dtm < -10C"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TM5_m10_m5"
+label = "Days with daily mean temperature from -10 to -5 °C"
+short_label = "Tmean -10 to -5 °C"
+family = "temperature_bins"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+partition = "TM5"
+definition = "days/yr with -10 <= dtm < -5C"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TM5_m5_0"
+label = "Days with daily mean temperature from -5 to 0 °C"
+short_label = "Tmean -5 to 0 °C"
+family = "temperature_bins"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+partition = "TM5"
+definition = "days/yr with -5 <= dtm < 0C"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TM5_0_5"
+label = "Days with daily mean temperature from 0 to 5 °C"
+short_label = "Tmean 0 to 5 °C"
+family = "temperature_bins"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+partition = "TM5"
+definition = "days/yr with 0 <= dtm < 5C"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TM5_5_10"
+label = "Days with daily mean temperature from 5 to 10 °C"
+short_label = "Tmean 5 to 10 °C"
+family = "temperature_bins"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+partition = "TM5"
+definition = "days/yr with 5 <= dtm < 10C"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TM5_10_15"
+label = "Days with daily mean temperature from 10 to 15 °C"
+short_label = "Tmean 10 to 15 °C"
+family = "temperature_bins"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+partition = "TM5"
+definition = "days/yr with 10 <= dtm < 15C"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TM5_15_20"
+label = "Days with daily mean temperature from 15 to 20 °C"
+short_label = "Tmean 15 to 20 °C"
+family = "temperature_bins"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+partition = "TM5"
+definition = "days/yr with 15 <= dtm < 20C"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TM5_20_25"
+label = "Days with daily mean temperature from 20 to 25 °C"
+short_label = "Tmean 20 to 25 °C"
+family = "temperature_bins"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+partition = "TM5"
+definition = "days/yr with 20 <= dtm < 25C"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TM5_25_30"
+label = "Days with daily mean temperature from 25 to 30 °C"
+short_label = "Tmean 25 to 30 °C"
+family = "temperature_bins"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+partition = "TM5"
+definition = "days/yr with 25 <= dtm < 30C"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TM5_gt30"
+label = "Days with daily mean temperature of 30 °C or more"
+short_label = "Tmean ≥ 30 °C"
+family = "temperature_bins"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+partition = "TM5"
+definition = "days/yr with dtm >= 30C"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "PRb_0_1"
+label = "Days with precipitation below 1 mm"
+short_label = "P < 1 mm"
+family = "precipitation_bins"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+partition = "PRb"
+definition = "days/yr with 0 <= P < 1 mm"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "PRb_1_10"
+label = "Days with precipitation from 1 to 10 mm"
+short_label = "P 1 to 10 mm"
+family = "precipitation_bins"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+partition = "PRb"
+definition = "days/yr with 1 <= P < 10 mm"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "PRb_10_20"
+label = "Days with precipitation from 10 to 20 mm"
+short_label = "P 10 to 20 mm"
+family = "precipitation_bins"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+partition = "PRb"
+definition = "days/yr with 10 <= P < 20 mm"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "PRb_20_50"
+label = "Days with precipitation from 20 to 50 mm"
+short_label = "P 20 to 50 mm"
+family = "precipitation_bins"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+partition = "PRb"
+definition = "days/yr with 20 <= P < 50 mm"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "PRb_gt50"
+label = "Days with precipitation of 50 mm or more"
+short_label = "P ≥ 50 mm"
+family = "precipitation_bins"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+partition = "PRb"
+definition = "days/yr with P >= 50 mm"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "spei_6_dur_x"
+label = "Months in extreme drought (SPEI-6 ≤ -2)"
+short_label = "Drought months"
+family = "drought"
+units = "months/yr"
+kind = "index"
+lower = 0.0
+upper = 12.0
+model_relative = true
+reference_period = [1981, 2010]
+definition = "months/yr inside an extreme drought event (SPEI-6 <= -2 for >= 3 consecutive months); SPEI (Hargreaves PET, GLO L-moments) calibrated per model on its own 1981-2010 historical run"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TX30"
+label = "Days with maximum temperature above 30 °C"
+short_label = "Tmax > 30 °C"
+family = "tmax_exceedance"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "days/yr with tasmax > 30C (TX5 + TXMID + TX30 = all days)"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TX35"
+label = "Days with maximum temperature above 35 °C"
+short_label = "Tmax > 35 °C"
+family = "tmax_exceedance"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "days/yr with tasmax > 35C"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TX40"
+label = "Days with maximum temperature above 40 °C"
+short_label = "Tmax > 40 °C"
+family = "tmax_exceedance"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "days/yr with tasmax > 40C"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TX27_5"
+label = "Days with maximum temperature above 27.5 °C"
+short_label = "Tmax > 27.5 °C"
+family = "tmax_exceedance"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "days/yr with tasmax > 27.5C"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "RX1"
+label = "Maximum 1-day precipitation (Rx1day)"
+short_label = "Rx1day"
+family = "flood_proxy"
+units = "mm"
+kind = "magnitude"
+lower = 0.0
+upper = "inf"
+definition = "annual maximum 1-day precipitation (ETCCDI Rx1day)"
+mesmerx_family = "gev"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "P_above_20"
+label = "Days with precipitation above 20 mm (R20mm)"
+short_label = "R20mm"
+family = "flood_proxy"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "days/yr with P > 20 mm"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "P_above_50"
+label = "Days with precipitation above 50 mm (R50mm)"
+short_label = "R50mm"
+family = "flood_proxy"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "days/yr with P > 50 mm"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = false
+
+[[indicator]]
+key = "CWD"
+label = "Longest run of consecutive wet days"
+short_label = "Wet spell"
+family = "flood_proxy"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "maximum run length of consecutive wet days (>= 1 mm) within the calendar year"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TM"
+label = "Annual mean temperature"
+short_label = "Mean T"
+family = "temperature_mean"
+units = "degC"
+kind = "magnitude"
+lower = "-inf"
+upper = "inf"
+definition = "annual mean of daily mean temperature tas (24-h mean; not dtm)"
+mesmerx_family = "normal"
+monotone = "increasing"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TN"
+label = "Annual mean of daily minimum temperature"
+short_label = "Mean Tmin"
+family = "temperature_mean"
+units = "degC"
+kind = "magnitude"
+lower = "-inf"
+upper = "inf"
+definition = "annual mean of daily minimum temperature tasmin"
+mesmerx_family = "normal"
+monotone = "increasing"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TX"
+label = "Annual mean of daily maximum temperature"
+short_label = "Mean Tmax"
+family = "temperature_mean"
+units = "degC"
+kind = "magnitude"
+lower = "-inf"
+upper = "inf"
+definition = "annual mean of daily maximum temperature tasmax"
+mesmerx_family = "normal"
+monotone = "increasing"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TXX"
+label = "Hottest day (annual maximum of Tmax, TXx)"
+short_label = "TXx"
+family = "temperature_extremes"
+units = "degC"
+kind = "magnitude"
+lower = "-inf"
+upper = "inf"
+definition = "annual maximum of tasmax (hottest day)"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TNN"
+label = "Coldest night (annual minimum of Tmin, TNn)"
+short_label = "TNn"
+family = "temperature_extremes"
+units = "degC"
+kind = "magnitude"
+lower = "-inf"
+upper = "inf"
+definition = "annual minimum of tasmin (coldest night)"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "DTR"
+label = "Mean daily temperature range"
+short_label = "DTR"
+family = "temperature_mean"
+units = "degC"
+kind = "magnitude"
+lower = 0.0
+upper = "inf"
+definition = "annual mean of the daily range tasmax - tasmin"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TN0"
+label = "Frost days (minimum temperature below 0 °C)"
+short_label = "Frost days"
+family = "cold_days"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "frost days: days/yr with tasmin < 0C"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TX5"
+label = "Days with maximum temperature below 5 °C"
+short_label = "Tmax < 5 °C"
+family = "tmax_classes"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "days/yr with tasmax < 5C (TX5 + TXMID + TX30 = all days)"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TXMID"
+label = "Days with maximum temperature from 5 to 30 °C"
+short_label = "Tmax 5 to 30 °C"
+family = "tmax_classes"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "days/yr with 5C <= tasmax <= 30C"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "TVAR"
+label = "Day-to-day temperature variability"
+short_label = "Day-to-day T var."
+family = "temperature_variability"
+units = "degC"
+kind = "magnitude"
+lower = 0.0
+upper = "inf"
+definition = "day-to-day variability (Kotz et al. 2021): SD of dtm within each month around the monthly mean, averaged over the 12 months"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "SIGMA2"
+label = "Variance of daily temperature over the year"
+short_label = "T variance"
+family = "temperature_variability"
+units = "degC^2"
+kind = "magnitude"
+lower = 0.0
+upper = "inf"
+definition = "variance of dtm around the annual mean, including the seasonal cycle"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "T_POLY1"
+label = "Annual sum of daily temperature (polynomial term 1)"
+short_label = "ΣT"
+family = "temperature_polynomial"
+units = "degC day"
+kind = "sum"
+lower = "-inf"
+upper = "inf"
+definition = "annual sum of dtm (Carleton et al. 2022); T_POLY1/n_days = annual mean of dtm"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = false
+
+[[indicator]]
+key = "T_POLY2"
+label = "Annual sum of squared daily temperature (polynomial term 2)"
+short_label = "ΣT²"
+family = "temperature_polynomial"
+units = "degC^2 day"
+kind = "sum"
+lower = 0.0
+upper = "inf"
+definition = "annual sum of dtm^2 (Carleton et al. 2022)"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = false
+
+[[indicator]]
+key = "T_POLY3"
+label = "Annual sum of cubed daily temperature (polynomial term 3)"
+short_label = "ΣT³"
+family = "temperature_polynomial"
+units = "degC^3 day"
+kind = "sum"
+lower = "-inf"
+upper = "inf"
+definition = "annual sum of dtm^3 (Carleton et al. 2022)"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = false
+
+[[indicator]]
+key = "T_POLY4"
+label = "Annual sum of daily temperature to the fourth power (polynomial term 4)"
+short_label = "ΣT⁴"
+family = "temperature_polynomial"
+units = "degC^4 day"
+kind = "sum"
+lower = 0.0
+upper = "inf"
+definition = "annual sum of dtm^4 (Carleton et al. 2022)"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = false
+
+[[indicator]]
+key = "RR"
+label = "Annual total precipitation"
+short_label = "Total precip."
+family = "precipitation_totals"
+units = "mm/yr"
+kind = "sum"
+lower = 0.0
+upper = "inf"
+definition = "annual total precipitation"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "RX"
+label = "Maximum 5-day precipitation (Rx5day)"
+short_label = "Rx5day"
+family = "flood_proxy"
+units = "mm"
+kind = "magnitude"
+lower = 0.0
+upper = "inf"
+definition = "Rx5day: annual maximum 5-day precipitation total"
+mesmerx_family = "gev"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "WD"
+label = "Wet days (precipitation above 1 mm)"
+short_label = "Wet days"
+family = "precipitation_totals"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "wet days: days/yr with P > 1 mm"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "W"
+label = "Wet days (precipitation of 1 mm or more, masked field)"
+short_label = "Wet days (≥ 1 mm)"
+family = "precipitation_totals"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "days/yr with P >= 1 mm (wet-day-masked field; = WD except at exactly 1 mm)"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = false
+
+[[indicator]]
+key = "PWT"
+label = "Total precipitation on wet days"
+short_label = "Wet-day precip."
+family = "precipitation_totals"
+units = "mm/yr"
+kind = "sum"
+lower = 0.0
+upper = "inf"
+definition = "total precipitation on wet days (P >= 1 mm)"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = false
+
+[[indicator]]
+key = "PWA"
+label = "Mean precipitation per wet day"
+short_label = "Wet-day intensity"
+family = "precipitation_totals"
+units = "mm/day"
+kind = "magnitude"
+lower = 0.0
+upper = "inf"
+definition = "PWT / W: mean precipitation per wet day; NaN cells with no wet day excluded"
+mesmerx_family = "normal"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "PEXT"
+label = "Precipitation on extreme days (1981-2010 threshold)"
+short_label = "Extreme precip."
+family = "precipitation_extremes"
+units = "mm"
+kind = "sum"
+lower = 0.0
+upper = "inf"
+model_relative = true
+reference_period = [1981, 2010]
+definition = "precipitation (mm) on days above a per-cell threshold = 99.5th pct over calendar days of each day-of-year's 99th pct of P over 1981-2010 in the model's own historical run"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "PEXT_rob_ref"
+label = "Precipitation on extreme days (1965-1994 threshold)"
+short_label = "Extreme precip. (alt. ref.)"
+family = "precipitation_extremes"
+units = "mm"
+kind = "sum"
+lower = 0.0
+upper = "inf"
+model_relative = true
+reference_period = [1965, 1994]
+definition = "as PEXT with the threshold from 1965-1994 (robustness reference)"
+mesmerx_family = "hurdle"
+zero_block_qc = false
+pooled = false
+
+[[indicator]]
+key = "HW"
+label = "Heatwave degree-days (runs of 5+ days)"
+short_label = "Heatwave °C·days"
+family = "heatwave"
+units = "degC day"
+kind = "sum"
+lower = 0.0
+upper = "inf"
+model_relative = true
+reference_period = [1981, 2010]
+definition = "sum of (tasmax - tx90) over days in runs of >= 5 days with tasmax >= tx90 and >= 30C, local warm season (NH Apr-Sep, SH Oct-Mar assigned to the start year); tx90 = per-model 1981-2010 calendar-day 90th pct, 15-day smoothed; SH cells NaN in 2100"
+mesmerx_family = "hurdle"
+monotone = "increasing"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "HW3"
+label = "Heatwave degree-days (runs of 3+ days)"
+short_label = "Heatwave 3-d °C·days"
+family = "heatwave"
+units = "degC day"
+kind = "sum"
+lower = 0.0
+upper = "inf"
+model_relative = true
+reference_period = [1981, 2010]
+definition = "as HW with runs of >= 3 days; SH cells NaN in 2100"
+mesmerx_family = "hurdle"
+monotone = "increasing"
+zero_block_qc = false
+pooled = true
+
+[[indicator]]
+key = "HW_rob_ref"
+label = "Heatwave degree-days, 5+ days (1965-1994 threshold)"
+short_label = "Heatwave (alt. ref.)"
+family = "heatwave"
+units = "degC day"
+kind = "sum"
+lower = 0.0
+upper = "inf"
+model_relative = true
+reference_period = [1965, 1994]
+definition = "as HW with tx90 from 1965-1994 (robustness reference); SH cells NaN in 2100"
+mesmerx_family = "hurdle"
+monotone = "increasing"
+zero_block_qc = false
+pooled = false
+
+[[indicator]]
+key = "HW3_rob_ref"
+label = "Heatwave degree-days, 3+ days (1965-1994 threshold)"
+short_label = "Heatwave 3-d (alt. ref.)"
+family = "heatwave"
+units = "degC day"
+kind = "sum"
+lower = 0.0
+upper = "inf"
+model_relative = true
+reference_period = [1965, 1994]
+definition = "as HW3 with tx90 from 1965-1994 (robustness reference); SH cells NaN in 2100"
+mesmerx_family = "hurdle"
+monotone = "increasing"
+zero_block_qc = false
+pooled = false

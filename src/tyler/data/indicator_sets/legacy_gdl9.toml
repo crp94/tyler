@@ -1,0 +1,101 @@
+# Legacy GDL projections-CSV indicator set (TYLER v1.0-v1.3). Default for stores whose meta has
+# no `indicator_set` record. Schema of every indicator-set file: see tyler/indicator_sets.py.
+# Definitions as confirmed by the data producer (same ISIMIP3b daily pipeline as the annual set).
+
+[set]
+name = "legacy_gdl9"
+description = "The nine GDL projections-CSV indicators (TYLER v1.0-v1.3)."
+fill_row_sentinel = "TM"     # GDL fill rows: every indicator exactly 0 with TM == 0
+days_tolerance = 0.5
+# PEXT and HW are model_relative (per-model 1981-2010 thresholds), but the legacy set keeps the
+# v1.0-v1.3 ABSOLUTE cross-model lookup so published numbers stay reproducible; opt in with
+# LOMOConfig.model_relative_lookup = "anomaly" (see tyler/model_relative.py).
+model_relative_lookup = "absolute"
+
+[defaults]
+zero_block_qc = true         # the GDL export writes zero-filled blocks for missing data
+
+[[indicator]]
+key = "PEXT"
+family = "precipitation"
+units = "mm"
+lower = 0.0
+kind = "sum"
+model_relative = true
+reference_period = [1981, 2010]
+definition = "annual sum of precipitation on days above a per-model 1981-2010 extreme threshold"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "RR"
+family = "precipitation"
+units = "mm/yr"
+lower = 0.0
+kind = "sum"
+definition = "annual total precipitation"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "TM"
+family = "temperature"
+units = "degC"
+kind = "magnitude"
+definition = "annual mean of daily mean temperature"
+mesmerx_family = "normal"
+monotone = "increasing"
+
+[[indicator]]
+key = "TVAR"
+family = "temperature"
+units = "degC"
+lower = 0.0
+kind = "magnitude"
+definition = "day-to-day temperature variability (Kotz et al. 2021)"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "WD"
+family = "precipitation"
+units = "days/yr"
+lower = 0.0
+upper = 366.0
+kind = "count_days"
+definition = "wet days (P > 1 mm)"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "HW"
+family = "temperature"
+units = "degC day"
+lower = 0.0
+kind = "sum"
+model_relative = true
+reference_period = [1981, 2010]
+definition = "heatwave severity: annual sum of TX - tx90 exceedance in >= 5-day warm-season runs (per-model 1981-2010 tx90), degree-days"
+mesmerx_family = "hurdle"
+monotone = "increasing"
+
+[[indicator]]
+key = "RX"
+family = "precipitation"
+units = "mm"
+lower = 0.0
+kind = "magnitude"
+definition = "Rx5day: annual maximum consecutive 5-day precipitation"
+mesmerx_family = "gev"
+
+[[indicator]]
+key = "SPI"
+family = "drought"
+lower = 0.0
+kind = "index"
+definition = "SPI drought magnitude (non-negative)"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "SPEI"
+family = "drought"
+lower = 0.0
+kind = "index"
+definition = "SPEI drought magnitude (non-negative)"
+mesmerx_family = "hurdle"

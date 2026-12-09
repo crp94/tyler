@@ -1,0 +1,186 @@
+# ISIMIP3b bias-adjusted CMIP6, country level (data/isimip3b/README.txt): 24 indicators.
+# dtm = 0.5 * (tasmin + tasmax). Exact zeros are legitimate day counts -> no zero-block QC;
+# the TM5_* and PRb_* bins each partition the year (bin-sum QC: sum == 365/366 +- days_tolerance).
+
+[set]
+name = "isimip3b_country24"
+description = "ISIMIP3b bias-adjusted CMIP6, country level: day-count bins of daily mean temperature and precipitation, Tmax exceedance counts, flood proxies and SPEI-6 extreme-drought duration."
+days_tolerance = 0.5
+
+[defaults]
+units = "days/yr"
+lower = 0.0
+upper = 366.0
+kind = "count_days"
+zero_block_qc = false
+
+[[indicator]]
+key = "TM5_ltm10"
+family = "temperature_bins"
+partition = "TM5"
+definition = "days/yr with dtm < -10C"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TM5_m10_m5"
+family = "temperature_bins"
+partition = "TM5"
+definition = "days/yr with -10 <= dtm < -5C"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TM5_m5_0"
+family = "temperature_bins"
+partition = "TM5"
+definition = "days/yr with -5 <= dtm < 0C"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TM5_0_5"
+family = "temperature_bins"
+partition = "TM5"
+definition = "days/yr with 0 <= dtm < 5C"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TM5_5_10"
+family = "temperature_bins"
+partition = "TM5"
+definition = "days/yr with 5 <= dtm < 10C"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TM5_10_15"
+family = "temperature_bins"
+partition = "TM5"
+definition = "days/yr with 10 <= dtm < 15C"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TM5_15_20"
+family = "temperature_bins"
+partition = "TM5"
+definition = "days/yr with 15 <= dtm < 20C"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TM5_20_25"
+family = "temperature_bins"
+partition = "TM5"
+definition = "days/yr with 20 <= dtm < 25C"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TM5_25_30"
+family = "temperature_bins"
+partition = "TM5"
+definition = "days/yr with 25 <= dtm < 30C"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TM5_gt30"
+family = "temperature_bins"
+partition = "TM5"
+definition = "days/yr with dtm >= 30C"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "PRb_0_1"
+family = "precipitation_bins"
+partition = "PRb"
+definition = "days/yr with 0 <= P < 1 mm"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "PRb_1_10"
+family = "precipitation_bins"
+partition = "PRb"
+definition = "days/yr with 1 <= P < 10 mm"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "PRb_10_20"
+family = "precipitation_bins"
+partition = "PRb"
+definition = "days/yr with 10 <= P < 20 mm"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "PRb_20_50"
+family = "precipitation_bins"
+partition = "PRb"
+definition = "days/yr with 20 <= P < 50 mm"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "PRb_gt50"
+family = "precipitation_bins"
+partition = "PRb"
+definition = "days/yr with P >= 50 mm"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "spei_6_dur_x"
+family = "drought"
+units = "months/yr"
+upper = 12.0
+kind = "index"
+model_relative = true
+reference_period = [1981, 2010]
+label = "SPEI6 drought months"
+definition = "months/yr inside an extreme drought event (SPEI-6 <= -2 for >= 3 consecutive months); SPEI (Hargreaves PET, GLO L-moments) calibrated per model on its own 1981-2010 historical run"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TX30"
+family = "tmax_exceedance"
+definition = "days/yr with tasmax > 30C"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TX35"
+family = "tmax_exceedance"
+definition = "days/yr with tasmax > 35C"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TX40"
+family = "tmax_exceedance"
+definition = "days/yr with tasmax > 40C"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TX27_5"
+family = "tmax_exceedance"
+definition = "days/yr with tasmax > 27.5C"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "RX1"
+family = "flood_proxy"
+units = "mm"
+upper = "inf"
+kind = "magnitude"
+label = "Rx1day"
+definition = "annual maximum 1-day precipitation (ETCCDI Rx1day)"
+mesmerx_family = "gev"
+
+[[indicator]]
+key = "P_above_20"
+family = "flood_proxy"
+label = "R20mm"
+definition = "days/yr with P > 20 mm"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "P_above_50"
+family = "flood_proxy"
+label = "R50mm"
+definition = "days/yr with P > 50 mm"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "CWD"
+family = "flood_proxy"
+definition = "maximum run length of consecutive wet days (>= 1 mm) within the calendar year"
+mesmerx_family = "normal"

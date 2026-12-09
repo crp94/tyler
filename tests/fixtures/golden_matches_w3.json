@@ -1,0 +1,724 @@
+{
+  "_generation": {
+    "description": "Golden W=3 matches from the frozen legacy implementation (src.utils.check_and_precompute_splines + src.temperature_matcher.get_closest_temperature_spline_sequence). 'expected' is what the new tyler matcher must return; it equals 'legacy' except where 'reason' documents a divergence caused by the fixed year-gate bug (legacy gate: start <= start_year <= end - W; corrected gate: start <= start_year + target_position <= end).",
+    "generated_by": "scratchpad/generate_golden_matches.py (one-shot)",
+    "legacy_git_head": "9ba05a3",
+    "config": {
+      "window_size": 3,
+      "spline_degree": 1,
+      "magnitude_weight": 0.75,
+      "gradient_weight": 0.25,
+      "temporal_weighting": "center",
+      "center_weight_strength": 2.0,
+      "year_range": [
+        1950,
+        2100
+      ],
+      "max_temperature_distance": null,
+      "active_scenarios": [
+        "historical",
+        "ssp119",
+        "ssp126",
+        "ssp245",
+        "ssp370",
+        "ssp534",
+        "ssp585"
+      ]
+    },
+    "target_source": {
+      "file": "data/new_scenarios_tavoni/D_q_50_2000_2100_gsat.txt",
+      "indices": [
+        5,
+        15,
+        25,
+        35,
+        45,
+        55,
+        65,
+        75,
+        85,
+        95
+      ],
+      "note": "plus 2 engineered edge windows from CAN_ESM5 GTS data"
+    },
+    "gts_sha256_12": {
+      "CAN_ESM5": "70c3ec2af1d1",
+      "MIRO_C6": "409e7f655aa4",
+      "MPI_ESM1": "fba1fa39636f"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "tavoni_idx005_CAN_ESM5",
+      "model": "CAN_ESM5",
+      "window": [
+        14.4861433253922,
+        14.4968137903922,
+        14.5101721923922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "historical",
+        "year": 1997,
+        "temperature": 14.54
+      },
+      "legacy": {
+        "scenario": "historical",
+        "year": 1997,
+        "temperature": 14.54
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx005_MIRO_C6",
+      "model": "MIRO_C6",
+      "window": [
+        14.4861433253922,
+        14.4968137903922,
+        14.5101721923922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "historical",
+        "year": 1965,
+        "temperature": 15.09
+      },
+      "legacy": {
+        "scenario": "historical",
+        "year": 1965,
+        "temperature": 15.09
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx005_MPI_ESM1",
+      "model": "MPI_ESM1",
+      "window": [
+        14.4861433253922,
+        14.4968137903922,
+        14.5101721923922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "historical",
+        "year": 1989,
+        "temperature": 14.5
+      },
+      "legacy": {
+        "scenario": "historical",
+        "year": 1989,
+        "temperature": 14.5
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx015_CAN_ESM5",
+      "model": "CAN_ESM5",
+      "window": [
+        14.7158947573922,
+        14.7384160493922,
+        14.7501196643922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "historical",
+        "year": 2001,
+        "temperature": 14.77
+      },
+      "legacy": {
+        "scenario": "historical",
+        "year": 2001,
+        "temperature": 14.77
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx015_MIRO_C6",
+      "model": "MIRO_C6",
+      "window": [
+        14.7158947573922,
+        14.7384160493922,
+        14.7501196643922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "historical",
+        "year": 1965,
+        "temperature": 15.09
+      },
+      "legacy": {
+        "scenario": "historical",
+        "year": 1965,
+        "temperature": 15.09
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx015_MPI_ESM1",
+      "model": "MPI_ESM1",
+      "window": [
+        14.7158947573922,
+        14.7384160493922,
+        14.7501196643922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp245",
+        "year": 2026,
+        "temperature": 14.74
+      },
+      "legacy": {
+        "scenario": "ssp245",
+        "year": 2026,
+        "temperature": 14.74
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx025_CAN_ESM5",
+      "model": "CAN_ESM5",
+      "window": [
+        14.9156842773922,
+        14.9411625053922,
+        14.9623810573922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp370",
+        "year": 2016,
+        "temperature": 15.06
+      },
+      "legacy": {
+        "scenario": "ssp370",
+        "year": 2016,
+        "temperature": 15.06
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx025_MIRO_C6",
+      "model": "MIRO_C6",
+      "window": [
+        14.9156842773922,
+        14.9411625053922,
+        14.9623810573922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "historical",
+        "year": 1965,
+        "temperature": 15.09
+      },
+      "legacy": {
+        "scenario": "historical",
+        "year": 1965,
+        "temperature": 15.09
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx025_MPI_ESM1",
+      "model": "MPI_ESM1",
+      "window": [
+        14.9156842773922,
+        14.9411625053922,
+        14.9623810573922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp585",
+        "year": 2032,
+        "temperature": 14.95
+      },
+      "legacy": {
+        "scenario": "ssp585",
+        "year": 2032,
+        "temperature": 14.95
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx035_CAN_ESM5",
+      "model": "CAN_ESM5",
+      "window": [
+        15.1314216953922,
+        15.1564509803922,
+        15.1830987163922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp126",
+        "year": 2020,
+        "temperature": 15.18
+      },
+      "legacy": {
+        "scenario": "ssp126",
+        "year": 2020,
+        "temperature": 15.18
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx035_MIRO_C6",
+      "model": "MIRO_C6",
+      "window": [
+        15.1314216953922,
+        15.1564509803922,
+        15.1830987163922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "historical",
+        "year": 1965,
+        "temperature": 15.09
+      },
+      "legacy": {
+        "scenario": "historical",
+        "year": 1965,
+        "temperature": 15.09
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx035_MPI_ESM1",
+      "model": "MPI_ESM1",
+      "window": [
+        15.1314216953922,
+        15.1564509803922,
+        15.1830987163922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp126",
+        "year": 2048,
+        "temperature": 15.17
+      },
+      "legacy": {
+        "scenario": "ssp126",
+        "year": 2048,
+        "temperature": 15.17
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx045_CAN_ESM5",
+      "model": "CAN_ESM5",
+      "window": [
+        15.4828301293922,
+        15.5269515083922,
+        15.5716264903922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp126",
+        "year": 2026,
+        "temperature": 15.63
+      },
+      "legacy": {
+        "scenario": "ssp126",
+        "year": 2026,
+        "temperature": 15.63
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx045_MIRO_C6",
+      "model": "MIRO_C6",
+      "window": [
+        15.4828301293922,
+        15.5269515083922,
+        15.5716264903922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "historical",
+        "year": 1987,
+        "temperature": 15.55
+      },
+      "legacy": {
+        "scenario": "historical",
+        "year": 1987,
+        "temperature": 15.55
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx045_MPI_ESM1",
+      "model": "MPI_ESM1",
+      "window": [
+        15.4828301293922,
+        15.5269515083922,
+        15.5716264903922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp245",
+        "year": 2070,
+        "temperature": 15.54
+      },
+      "legacy": {
+        "scenario": "ssp245",
+        "year": 2070,
+        "temperature": 15.54
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx055_CAN_ESM5",
+      "model": "CAN_ESM5",
+      "window": [
+        15.9156461583922,
+        15.9528123553922,
+        15.9877563293922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp126",
+        "year": 2035,
+        "temperature": 15.95
+      },
+      "legacy": {
+        "scenario": "ssp126",
+        "year": 2035,
+        "temperature": 15.95
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx055_MIRO_C6",
+      "model": "MIRO_C6",
+      "window": [
+        15.9156461583922,
+        15.9528123553922,
+        15.9877563293922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp585",
+        "year": 2017,
+        "temperature": 15.94
+      },
+      "legacy": {
+        "scenario": "ssp585",
+        "year": 2017,
+        "temperature": 15.94
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx055_MPI_ESM1",
+      "model": "MPI_ESM1",
+      "window": [
+        15.9156461583922,
+        15.9528123553922,
+        15.9877563293922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp585",
+        "year": 2059,
+        "temperature": 15.93
+      },
+      "legacy": {
+        "scenario": "ssp585",
+        "year": 2059,
+        "temperature": 15.93
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx065_CAN_ESM5",
+      "model": "CAN_ESM5",
+      "window": [
+        16.1539982203922,
+        16.1564509803922,
+        16.1529694623922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp126",
+        "year": 2042,
+        "temperature": 16.17
+      },
+      "legacy": {
+        "scenario": "ssp126",
+        "year": 2042,
+        "temperature": 16.17
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx065_MIRO_C6",
+      "model": "MIRO_C6",
+      "window": [
+        16.1539982203922,
+        16.1564509803922,
+        16.1529694623922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp126",
+        "year": 2027,
+        "temperature": 16.16
+      },
+      "legacy": {
+        "scenario": "ssp126",
+        "year": 2027,
+        "temperature": 16.16
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx065_MPI_ESM1",
+      "model": "MPI_ESM1",
+      "window": [
+        16.1539982203922,
+        16.1564509803922,
+        16.1529694623922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp245",
+        "year": 2097,
+        "temperature": 16.16
+      },
+      "legacy": {
+        "scenario": "ssp245",
+        "year": 2097,
+        "temperature": 16.16
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx075_CAN_ESM5",
+      "model": "CAN_ESM5",
+      "window": [
+        15.9272232273922,
+        15.8823147523922,
+        15.8355516673922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp126",
+        "year": 2033,
+        "temperature": 15.93
+      },
+      "legacy": {
+        "scenario": "ssp126",
+        "year": 2033,
+        "temperature": 15.93
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx075_MIRO_C6",
+      "model": "MIRO_C6",
+      "window": [
+        15.9272232273922,
+        15.8823147523922,
+        15.8355516673922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "historical",
+        "year": 2000,
+        "temperature": 15.84
+      },
+      "legacy": {
+        "scenario": "historical",
+        "year": 2000,
+        "temperature": 15.84
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx075_MPI_ESM1",
+      "model": "MPI_ESM1",
+      "window": [
+        15.9272232273922,
+        15.8823147523922,
+        15.8355516673922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp245",
+        "year": 2088,
+        "temperature": 15.88
+      },
+      "legacy": {
+        "scenario": "ssp245",
+        "year": 2088,
+        "temperature": 15.88
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx085_CAN_ESM5",
+      "model": "CAN_ESM5",
+      "window": [
+        15.4564135453922,
+        15.4151555323922,
+        15.3764815543922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp585",
+        "year": 2018,
+        "temperature": 15.41
+      },
+      "legacy": {
+        "scenario": "ssp585",
+        "year": 2018,
+        "temperature": 15.41
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx085_MIRO_C6",
+      "model": "MIRO_C6",
+      "window": [
+        15.4564135453922,
+        15.4151555323922,
+        15.3764815543922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "historical",
+        "year": 1951,
+        "temperature": 15.41
+      },
+      "legacy": {
+        "scenario": "historical",
+        "year": 1951,
+        "temperature": 15.41
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx085_MPI_ESM1",
+      "model": "MPI_ESM1",
+      "window": [
+        15.4564135453922,
+        15.4151555323922,
+        15.3764815543922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp585",
+        "year": 2047,
+        "temperature": 15.43
+      },
+      "legacy": {
+        "scenario": "ssp585",
+        "year": 2047,
+        "temperature": 15.43
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx095_CAN_ESM5",
+      "model": "CAN_ESM5",
+      "window": [
+        15.1812385273922,
+        15.1715172463922,
+        15.1645808733922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp126",
+        "year": 2020,
+        "temperature": 15.18
+      },
+      "legacy": {
+        "scenario": "ssp126",
+        "year": 2020,
+        "temperature": 15.18
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx095_MIRO_C6",
+      "model": "MIRO_C6",
+      "window": [
+        15.1812385273922,
+        15.1715172463922,
+        15.1645808733922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "historical",
+        "year": 1965,
+        "temperature": 15.09
+      },
+      "legacy": {
+        "scenario": "historical",
+        "year": 1965,
+        "temperature": 15.09
+      },
+      "reason": null
+    },
+    {
+      "case_id": "tavoni_idx095_MPI_ESM1",
+      "model": "MPI_ESM1",
+      "window": [
+        15.1812385273922,
+        15.1715172463922,
+        15.1645808733922
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp126",
+        "year": 2048,
+        "temperature": 15.17
+      },
+      "legacy": {
+        "scenario": "ssp126",
+        "year": 2048,
+        "temperature": 15.17
+      },
+      "reason": null
+    },
+    {
+      "case_id": "edge_high_ssp585_2099",
+      "model": "CAN_ESM5",
+      "window": [
+        21.03,
+        21.29,
+        21.3
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "ssp585",
+        "year": 2099,
+        "temperature": 21.29
+      },
+      "legacy": {
+        "scenario": "ssp585",
+        "year": 2096,
+        "temperature": 21.13
+      },
+      "reason": "Fixed year-gate divergence: legacy gate start<=end-W caps window starts at 2097 (matched year <=2098), so the exact ssp585 2098-2100 self-window was unreachable; the corrected matched-year gate admits it (matched year 2099 in [1950, 2100])."
+    },
+    {
+      "case_id": "edge_low_historical_1950",
+      "model": "CAN_ESM5",
+      "window": [
+        14.07,
+        14.01,
+        13.91
+      ],
+      "target_position": 1,
+      "expected": {
+        "scenario": "historical",
+        "year": 1950,
+        "temperature": 14.01
+      },
+      "legacy": {
+        "scenario": "historical",
+        "year": 1975,
+        "temperature": 14.02
+      },
+      "reason": "Fixed year-gate divergence: legacy gate start>=range-start forbids the window starting 1949, so matched year 1950 was unreachable; the corrected matched-year gate admits it."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "source_csv": "tests/fixtures/surrogate_golden/country.csv",
+  "indicator_set": "legacy_gdl9",
+  "n_wide_rows": 1880,
+  "fill_rows_wide": 0,
+  "fill_rows_long_dropped": 0,
+  "fill_row_countries": [],
+  "nan_target_long_dropped": 0,
+  "zero_block_long_dropped": 0,
+  "zero_block_fraction": 0.99
+}

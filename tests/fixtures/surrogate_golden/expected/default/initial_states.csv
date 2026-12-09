@@ -1,0 +1,4 @@
+iso3,indicator,climate_model,form,start_year,ssp,state,value
+AAA,RX,CAN_ESM5,CDD1,2030,ssp245,CDD,19.769699999999993
+AAA,RX,CAN_ESM5,CDD1,2030,ssp245,T_runmax,15.3941
+BBB,RX,MIRO_C6,CE1,2030,ssp245,CE_q50,0.0

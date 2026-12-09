@@ -1,0 +1,682 @@
+{
+ "format_version": 1,
+ "region_level": "country",
+ "source_format": "isimip3b_area",
+ "indicator_set": {
+  "name": "isimip3b_country51[TM5_ltm10,TM5_m10_m5,TM5_m5_0,TM5_0_5,TM5_5_10,TM5_10_15,TM5_15_20,TM5_20_25,TM5_25_30,TM5_gt30,spei_6_dur_x,TX30,TX35,RX1,TM,RR,HW]",
+  "description": "ISIMIP3b bias-adjusted CMIP6, country level (2026-11-02 delivery): temperature and precipitation day-count bins, Tmax classes and exceedances, annual temperature aggregates, variability and polynomial terms, precipitation totals/intensity/extremes, heatwave degree-days and SPEI-6 extreme-drought duration.",
+  "fill_row_sentinel": null,
+  "days_tolerance": 0.5,
+  "indicators": [
+   {
+    "key": "TM5_ltm10",
+    "family": "temperature_bins",
+    "units": "days/yr",
+    "lower": 0.0,
+    "upper": 366.0,
+    "kind": "count_days",
+    "model_relative": false,
+    "label": "Days with daily mean temperature below -10 \u00b0C",
+    "short_label": "Tmean < -10 \u00b0C",
+    "definition": "days/yr with dtm < -10C",
+    "reference_period": null,
+    "mesmerx_family": "hurdle",
+    "monotone": null,
+    "zero_block_qc": false,
+    "partition": "TM5",
+    "pooled": true
+   },
+   {
+    "key": "TM5_m10_m5",
+    "family": "temperature_bins",
+    "units": "days/yr",
+    "lower": 0.0,
+    "upper": 366.0,
+    "kind": "count_days",
+    "model_relative": false,
+    "label": "Days with daily mean temperature from -10 to -5 \u00b0C",
+    "short_label": "Tmean -10 to -5 \u00b0C",
+    "definition": "days/yr with -10 <= dtm < -5C",
+    "reference_period": null,
+    "mesmerx_family": "hurdle",
+    "monotone": null,
+    "zero_block_qc": false,
+    "partition": "TM5",
+    "pooled": true
+   },
+   {
+    "key": "TM5_m5_0",
+    "family": "temperature_bins",
+    "units": "days/yr",
+    "lower": 0.0,
+    "upper": 366.0,
+    "kind": "count_days",
+    "model_relative": false,
+    "label": "Days with daily mean temperature from -5 to 0 \u00b0C",
+    "short_label": "Tmean -5 to 0 \u00b0C",
+    "definition": "days/yr with -5 <= dtm < 0C",
+    "reference_period": null,
+    "mesmerx_family": "hurdle",
+    "monotone": null,
+    "zero_block_qc": false,
+    "partition": "TM5",
+    "pooled": true
+   },
+   {
+    "key": "TM5_0_5",
+    "family": "temperature_bins",
+    "units": "days/yr",
+    "lower": 0.0,
+    "upper": 366.0,
+    "kind": "count_days",
+    "model_relative": false,
+    "label": "Days with daily mean temperature from 0 to 5 \u00b0C",
+    "short_label": "Tmean 0 to 5 \u00b0C",
+    "definition": "days/yr with 0 <= dtm < 5C",
+    "reference_period": null,
+    "mesmerx_family": "hurdle",
+    "monotone": null,
+    "zero_block_qc": false,
+    "partition": "TM5",
+    "pooled": true
+   },
+   {
+    "key": "TM5_5_10",
+    "family": "temperature_bins",
+    "units": "days/yr",
+    "lower": 0.0,
+    "upper": 366.0,
+    "kind": "count_days",
+    "model_relative": false,
+    "label": "Days with daily mean temperature from 5 to 10 \u00b0C",
+    "short_label": "Tmean 5 to 10 \u00b0C",
+    "definition": "days/yr with 5 <= dtm < 10C",
+    "reference_period": null,
+    "mesmerx_family": "hurdle",
+    "monotone": null,
+    "zero_block_qc": false,
+    "partition": "TM5",
+    "pooled": true
+   },
+   {
+    "key": "TM5_10_15",
+    "family": "temperature_bins",
+    "units": "days/yr",
+    "lower": 0.0,
+    "upper": 366.0,
+    "kind": "count_days",
+    "model_relative": false,
+    "label": "Days with daily mean temperature from 10 to 15 \u00b0C",
+    "short_label": "Tmean 10 to 15 \u00b0C",
+    "definition": "days/yr with 10 <= dtm < 15C",
+    "reference_period": null,
+    "mesmerx_family": "hurdle",
+    "monotone": null,
+    "zero_block_qc": false,
+    "partition": "TM5",
+    "pooled": true
+   },
+   {
+    "key": "TM5_15_20",
+    "family": "temperature_bins",
+    "units": "days/yr",
+    "lower": 0.0,
+    "upper": 366.0,
+    "kind": "count_days",
+    "model_relative": false,
+    "label": "Days with daily mean temperature from 15 to 20 \u00b0C",
+    "short_label": "Tmean 15 to 20 \u00b0C",
+    "definition": "days/yr with 15 <= dtm < 20C",
+    "reference_period": null,
+    "mesmerx_family": "hurdle",
+    "monotone": null,
+    "zero_block_qc": false,
+    "partition": "TM5",
+    "pooled": true
+   },
+   {
+    "key": "TM5_20_25",
+    "family": "temperature_bins",
+    "units": "days/yr",
+    "lower": 0.0,
+    "upper": 366.0,
+    "kind": "count_days",
+    "model_relative": false,
+    "label": "Days with daily mean temperature from 20 to 25 \u00b0C",
+    "short_label": "Tmean 20 to 25 \u00b0C",
+    "definition": "days/yr with 20 <= dtm < 25C",
+    "reference_period": null,
+    "mesmerx_family": "hurdle",
+    "monotone": null,
+    "zero_block_qc": false,
+    "partition": "TM5",
+    "pooled": true
+   },
+   {
+    "key": "TM5_25_30",
+    "family": "temperature_bins",
+    "units": "days/yr",
+    "lower": 0.0,
+    "upper": 366.0,
+    "kind": "count_days",
+    "model_relative": false,
+    "label": "Days with daily mean temperature from 25 to 30 \u00b0C",
+    "short_label": "Tmean 25 to 30 \u00b0C",
+    "definition": "days/yr with 25 <= dtm < 30C",
+    "reference_period": null,
+    "mesmerx_family": "hurdle",
+    "monotone": null,
+    "zero_block_qc": false,
+    "partition": "TM5",
+    "pooled": true
+   },
+   {
+    "key": "TM5_gt30",
+    "family": "temperature_bins",
+    "units": "days/yr",
+    "lower": 0.0,
+    "upper": 366.0,
+    "kind": "count_days",
+    "model_relative": false,
+    "label": "Days with daily mean temperature of 30 \u00b0C or more",
+    "short_label": "Tmean \u2265 30 \u00b0C",
+    "definition": "days/yr with dtm >= 30C",
+    "reference_period": null,
+    "mesmerx_family": "hurdle",
+    "monotone": null,
+    "zero_block_qc": false,
+    "partition": "TM5",
+    "pooled": true
+   },
+   {
+    "key": "spei_6_dur_x",
+    "family": "drought",
+    "units": "months/yr",
+    "lower": 0.0,
+    "upper": 12.0,
+    "kind": "index",
+    "model_relative": true,
+    "label": "Months in extreme drought (SPEI-6 \u2264 -2)",
+    "short_label": "Drought months",
+    "definition": "months/yr inside an extreme drought event (SPEI-6 <= -2 for >= 3 consecutive months); SPEI (Hargreaves PET, GLO L-moments) calibrated per model on its own 1981-2010 historical run",
+    "reference_period": [
+     1981,
+     2010
+    ],
+    "mesmerx_family": "hurdle",
+    "monotone": null,
+    "zero_block_qc": false,
+    "partition": null,
+    "pooled": true
+   },
+   {
+    "key": "TX30",
+    "family": "tmax_exceedance",
+    "units": "days/yr",
+    "lower": 0.0,
+    "upper": 366.0,
+    "kind": "count_days",
+    "model_relative": false,
+    "label": "Days with maximum temperature above 30 \u00b0C",
+    "short_label": "Tmax > 30 \u00b0C",
+    "definition": "days/yr with tasmax > 30C (TX5 + TXMID + TX30 = all days)",
+    "reference_period": null,
+    "mesmerx_family": "hurdle",
+    "monotone": null,
+    "zero_block_qc": false,
+    "partition": null,
+    "pooled": true
+   },
+   {
+    "key": "TX35",
+    "family": "tmax_exceedance",
+    "units": "days/yr",
+    "lower": 0.0,
+    "upper": 366.0,
+    "kind": "count_days",
+    "model_relative": false,
+    "label": "Days with maximum temperature above 35 \u00b0C",
+    "short_label": "Tmax > 35 \u00b0C",
+    "definition": "days/yr with tasmax > 35C",
+    "reference_period": null,
+    "mesmerx_family": "hurdle",
+    "monotone": null,
+    "zero_block_qc": false,
+    "partition": null,
+    "pooled": true
+   },
+   {
+    "key": "RX1",
+    "family": "flood_proxy",
+    "units": "mm",
+    "lower": 0.0,
+    "upper": null,
+    "kind": "magnitude",
+    "model_relative": false,
+    "label": "Maximum 1-day precipitation (Rx1day)",
+    "short_label": "Rx1day",
+    "definition": "annual maximum 1-day precipitation (ETCCDI Rx1day)",
+    "reference_period": null,
+    "mesmerx_family": "gev",
+    "monotone": null,
+    "zero_block_qc": false,
+    "partition": null,
+    "pooled": true
+   },
+   {
+    "key": "TM",
+    "family": "temperature_mean",
+    "units": "degC",
+    "lower": null,
+    "upper": null,
+    "kind": "magnitude",
+    "model_relative": false,
+    "label": "Annual mean temperature",
+    "short_label": "Mean T",
+    "definition": "annual mean of daily mean temperature tas (24-h mean; not dtm)",
+    "reference_period": null,
+    "mesmerx_family": "normal",
+    "monotone": "increasing",
+    "zero_block_qc": false,
+    "partition": null,
+    "pooled": true
+   },
+   {
+    "key": "RR",
+    "family": "precipitation_totals",
+    "units": "mm/yr",
+    "lower": 0.0,
+    "upper": null,
+    "kind": "sum",
+    "model_relative": false,
+    "label": "Annual total precipitation",
+    "short_label": "Total precip.",
+    "definition": "annual total precipitation",
+    "reference_period": null,
+    "mesmerx_family": "normal",
+    "monotone": null,
+    "zero_block_qc": false,
+    "partition": null,
+    "pooled": true
+   },
+   {
+    "key": "HW",
+    "family": "heatwave",
+    "units": "degC day",
+    "lower": 0.0,
+    "upper": null,
+    "kind": "sum",
+    "model_relative": true,
+    "label": "Heatwave degree-days (runs of 5+ days)",
+    "short_label": "Heatwave \u00b0C\u00b7days",
+    "definition": "sum of (tasmax - tx90) over days in runs of >= 5 days with tasmax >= tx90 and >= 30C, local warm season (NH Apr-Sep, SH Oct-Mar assigned to the start year); tx90 = per-model 1981-2010 calendar-day 90th pct, 15-day smoothed; SH cells NaN in 2100",
+    "reference_period": [
+     1981,
+     2010
+    ],
+    "mesmerx_family": "hurdle",
+    "monotone": "increasing",
+    "zero_block_qc": false,
+    "partition": null,
+    "pooled": true
+   }
+  ]
+ },
+ "source": {
+  "path": "isimip_bins_and_spei_hist_country_area_weight_1850_2014_final.csv",
+  "size_bytes": 2341645,
+  "sha256_first_last_mb_12": "f27ff1dfdc46",
+  "double_quote_repaired": false
+ },
+ "sources": [
+  {
+   "path": "isimip_bins_and_spei_hist_country_area_weight_1850_2014_final.csv",
+   "size_bytes": 2341645,
+   "sha256_first_last_mb_12": "f27ff1dfdc46",
+   "double_quote_repaired": false,
+   "n_rows": 7920,
+   "scenario": "hist",
+   "scenario_aliases": {}
+  },
+  {
+   "path": "isimip_bins_and_spei_proj_country_area_weight_2015_2100_final.csv",
+   "size_bytes": 7247363,
+   "sha256_first_last_mb_12": "36f3acd60424",
+   "double_quote_repaired": false,
+   "n_rows": 23736,
+   "scenario": null,
+   "scenario_aliases": {
+    "ssp534-over": "ssp534"
+   }
+  }
+ ],
+ "n_rows": 31656,
+ "n_regions": 12,
+ "regions": [
+  "AUS",
+  "BRA",
+  "CHN",
+  "DEU",
+  "EGY",
+  "ESP",
+  "IDN",
+  "IND",
+  "ITA",
+  "NGA",
+  "USA",
+  "ZAF"
+ ],
+ "coverage": {
+  "CAN_ESM5": {
+   "hist": {
+    "min_year": 1850,
+    "max_year": 2014,
+    "n_years": 165
+   },
+   "ssp126": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp245": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp370": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp534": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp585": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   }
+  },
+  "GFDL_ESM4": {
+   "hist": {
+    "min_year": 1850,
+    "max_year": 2014,
+    "n_years": 165
+   },
+   "ssp119": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp126": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp245": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp370": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp585": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   }
+  },
+  "MRI_ESM2": {
+   "hist": {
+    "min_year": 1850,
+    "max_year": 2014,
+    "n_years": 165
+   },
+   "ssp119": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp126": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp245": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp370": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp460": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp534": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp585": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   }
+  },
+  "UK_ESM1": {
+   "hist": {
+    "min_year": 1850,
+    "max_year": 2014,
+    "n_years": 165
+   },
+   "ssp119": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp126": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp245": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp370": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp534": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   },
+   "ssp585": {
+    "min_year": 2015,
+    "max_year": 2100,
+    "n_years": 86
+   }
+  }
+ },
+ "excel_truncation_suspected": false,
+ "ingested_at": "2026-12-09T13:55:49+00:00",
+ "derived_from": null,
+ "isimip3b": {
+  "weight": "area",
+  "scenario_aliases": {
+   "ssp534-over": "ssp534"
+  },
+  "notes": [
+   "hist rows labelled 'hist'; ssp534-over -> ssp534 (2015-2039 = ssp585 branch copy, kept)",
+   "spei_6_dur_x is calibrated per model (model_relative): compare within a model only"
+  ]
+ },
+ "qc_approximate": [
+  {
+   "model": "EC_EARTH3",
+   "scenario": "hist",
+   "years": [
+    1927
+   ],
+   "indicators": [
+    "RX1",
+    "RX",
+    "PEXT",
+    "PEXT_rob_ref",
+    "CWD"
+   ],
+   "note": "December precip analog-filled"
+  },
+  {
+   "model": "UK_ESM1",
+   "scenario": "ssp245",
+   "years": [
+    2096
+   ],
+   "indicators": [
+    "RX1",
+    "RX",
+    "PEXT",
+    "PEXT_rob_ref",
+    "CWD"
+   ],
+   "note": "December precip analog-filled"
+  },
+  {
+   "model": "IPSL_CM6A",
+   "scenario": "ssp245",
+   "years": [
+    2096
+   ],
+   "indicators": [
+    "RX1",
+    "RX",
+    "PEXT",
+    "PEXT_rob_ref",
+    "CWD"
+   ],
+   "note": "December precip analog-filled"
+  },
+  {
+   "model": "MIRO_C6",
+   "scenario": "ssp585",
+   "years": [
+    2096
+   ],
+   "indicators": [
+    "RX1",
+    "RX",
+    "PEXT",
+    "PEXT_rob_ref",
+    "CWD"
+   ],
+   "note": "December precip 61% analog-filled"
+  },
+  {
+   "model": "EC_EARTH3",
+   "scenario": "hist",
+   "years": [
+    1927,
+    1928
+   ],
+   "indicators": [
+    "spei_6_dur_x"
+   ],
+   "note": "SPEI-6 window includes patched December"
+  },
+  {
+   "model": "UK_ESM1",
+   "scenario": "ssp245",
+   "years": [
+    2096,
+    2097
+   ],
+   "indicators": [
+    "spei_6_dur_x"
+   ],
+   "note": "SPEI-6 window includes patched December"
+  },
+  {
+   "model": "IPSL_CM6A",
+   "scenario": "ssp245",
+   "years": [
+    2096,
+    2097
+   ],
+   "indicators": [
+    "spei_6_dur_x"
+   ],
+   "note": "SPEI-6 window includes patched December"
+  },
+  {
+   "model": "MIRO_C6",
+   "scenario": "ssp585",
+   "years": [
+    2096,
+    2097
+   ],
+   "indicators": [
+    "spei_6_dur_x"
+   ],
+   "note": "SPEI-6 window includes patched December"
+  },
+  {
+   "model": "EC_EARTH3",
+   "scenario": "hist",
+   "years": [
+    1927
+   ],
+   "indicators": [
+    "TVAR",
+    "SIGMA2",
+    "TXX",
+    "HW",
+    "HW3"
+   ],
+   "note": "December temperature interpolated"
+  },
+  {
+   "model": "UK_ESM1",
+   "scenario": "ssp245",
+   "years": [
+    2096
+   ],
+   "indicators": [
+    "TVAR",
+    "SIGMA2",
+    "TXX",
+    "HW",
+    "HW3"
+   ],
+   "note": "December temperature interpolated"
+  },
+  {
+   "model": "MIRO_C6",
+   "scenario": "ssp585",
+   "years": [
+    2096
+   ],
+   "indicators": [
+    "TVAR",
+    "SIGMA2",
+    "TXX",
+    "HW",
+    "HW3"
+   ],
+   "note": "December temperature interpolated"
+  }
+ ]
+}

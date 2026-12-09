@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "record": {
+    "title": "TYLER country climate-indicator dataset",
+    "doi": null,
+    "version": "1.0.0",
+    "license": "CC-BY-4.0"
+  },
+  "base_url": null,
+  "items": {
+    "gmt": [
+      {
+        "name": "tyler_gmt_library.tar.gz",
+        "sha256": null,
+        "size": null
+      }
+    ],
+    "area": [
+      {
+        "name": "tyler_store_area.tar",
+        "sha256": null,
+        "size": null
+      }
+    ],
+    "popstatic": [
+      {
+        "name": "tyler_store_popstatic.tar",
+        "sha256": null,
+        "size": null
+      }
+    ],
+    "raw": [
+      {
+        "name": "isimip_bins_and_spei_hist_country_area_weight_1850_2014_final.csv.gz",
+        "sha256": null,
+        "size": null
+      },
+      {
+        "name": "isimip_bins_and_spei_proj_country_area_weight_2015_2100_final.csv.gz",
+        "sha256": null,
+        "size": null
+      },
+      {
+        "name": "isimip_bins_and_spei_hist_country_pop_weight_1850_2014_final.csv.gz",
+        "sha256": null,
+        "size": null
+      },
+      {
+        "name": "isimip_bins_and_spei_proj_country_popstatic2015_weight_2015_2100_final.csv.gz",
+        "sha256": null,
+        "size": null
+      }
+    ]
+  }
+}

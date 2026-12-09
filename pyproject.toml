@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tyler-emulator"
+version = "1.0.0"
+description = "TYLER: emulation of country-level climate indicators along any warming pathway, with closed-form surrogates for integrated assessment models"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+    { name = "Carlos Rodriguez-Pardo" },
+    { name = "Marta Mastropietro" },
+    { name = "Johannes Emmerling" },
+    { name = "Massimo Tavoni" },
+]
+keywords = ["climate emulation", "climate extremes", "temperature overshoot", "integrated assessment models", "CMIP6"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+]
+dependencies = [
+    "numpy>=2.0,<3",
+    "pandas>=2.2,<4",
+    "scipy>=1.14",
+    "scikit-learn>=1.5",
+    "joblib>=1.4",
+    "pyarrow>=17",
+]
+
+[project.optional-dependencies]
+viz = ["matplotlib>=3.8"]
+notebooks = ["matplotlib>=3.8", "jupyter>=1.0", "nbconvert>=7", "ipykernel>=6"]
+dev = ["pytest>=8", "pytest-cov", "nbmake>=1.5", "ruff", "build"]
+
+[project.urls]
+Homepage = "https://github.com/crp94/tyler"
+Documentation = "https://github.com/crp94/tyler#readme"
+"Web explorer" = "https://tyler.eunice-erc.eu/"
+Issues = "https://github.com/crp94/tyler/issues"
+
+[project.scripts]
+tyler = "tyler.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tyler = [
+    "registry.json",
+    "data/indicator_sets/*.toml",
+    "ingest_configs/*.toml",
+    "sample_data/*.md",
+    "sample_data/gmt/*.txt",
+    "sample_data/store/country/*.json",
+    "sample_data/store/country/*.csv",
+    "sample_data/store/country/*/*.parquet",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: integration tests on larger data (deselect with '-m \"not slow\"')",
+]

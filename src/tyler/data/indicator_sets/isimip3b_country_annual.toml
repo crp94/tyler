@@ -1,0 +1,282 @@
+# ISIMIP3b country-level ANNUAL indicators (announced delivery, same area/pop CSV format as
+# isimip3b_country24). Definitions from the data producer; TX5 / TXMID class bounds still to be
+# confirmed. Ingest any subset present in the CSV (tyler ingest ... --indicator-set
+# isimip3b_country_annual --indicators present). model_relative: thresholds from each model's
+# own historical climate (PEXT*, HW*, HW3*).
+
+[set]
+name = "isimip3b_country_annual"
+description = "ISIMIP3b bias-adjusted CMIP6, country level: annual temperature / precipitation indices (incl. re-definitions of the legacy GDL nine)."
+
+[defaults]
+zero_block_qc = false
+
+[[indicator]]
+key = "TM"
+family = "temperature"
+units = "degC"
+kind = "magnitude"
+definition = "annual mean of daily mean temperature (dtm)"
+mesmerx_family = "normal"
+monotone = "increasing"
+
+[[indicator]]
+key = "TN"
+family = "temperature"
+units = "degC"
+kind = "magnitude"
+definition = "annual mean of daily minimum temperature"
+mesmerx_family = "normal"
+monotone = "increasing"
+
+[[indicator]]
+key = "TX"
+family = "temperature"
+units = "degC"
+kind = "magnitude"
+definition = "annual mean of daily maximum temperature"
+mesmerx_family = "normal"
+monotone = "increasing"
+
+[[indicator]]
+key = "TNN"
+family = "temperature"
+units = "degC"
+kind = "magnitude"
+definition = "annual minimum of daily minimum temperature"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "TXX"
+family = "temperature"
+units = "degC"
+kind = "magnitude"
+definition = "annual maximum of daily maximum temperature"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "DTR"
+family = "temperature"
+units = "degC"
+kind = "magnitude"
+lower = 0.0
+definition = "mean daily temperature range (tasmax - tasmin)"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "TN0"
+family = "temperature"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "frost days (tasmin < 0C)"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TX30"
+family = "temperature"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "days with tasmax > 30C"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TX5"
+family = "temperature"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "days with tasmax in the TX5 class (producer definition)"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TXMID"
+family = "temperature"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "days with tasmax in the mid class (producer definition)"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "TVAR"
+family = "temperature"
+units = "degC"
+kind = "magnitude"
+lower = 0.0
+definition = "day-to-day temperature variability (Kotz et al. 2021)"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "SIGMA2"
+family = "temperature"
+units = "degC^2"
+kind = "magnitude"
+lower = 0.0
+definition = "within-year variance of dtm"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "T_POLY1"
+family = "temperature"
+units = "degC day"
+kind = "sum"
+definition = "annual sum of dtm (Carleton et al. 2022); scales with n_days"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "T_POLY2"
+family = "temperature"
+units = "degC^2 day"
+kind = "sum"
+lower = 0.0
+definition = "annual sum of dtm^2 (Carleton et al. 2022); scales with n_days"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "T_POLY3"
+family = "temperature"
+units = "degC^3 day"
+kind = "sum"
+definition = "annual sum of dtm^3 (Carleton et al. 2022); scales with n_days"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "T_POLY4"
+family = "temperature"
+units = "degC^4 day"
+kind = "sum"
+lower = 0.0
+definition = "annual sum of dtm^4 (Carleton et al. 2022); scales with n_days; delivered as float32"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "RR"
+family = "precipitation"
+units = "mm/yr"
+kind = "sum"
+lower = 0.0
+definition = "annual total precipitation"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "RX"
+family = "precipitation"
+units = "mm"
+kind = "magnitude"
+lower = 0.0
+definition = "Rx5day: annual maximum consecutive 5-day precipitation"
+mesmerx_family = "gev"
+
+[[indicator]]
+key = "WD"
+family = "precipitation"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "wet days (P > 1 mm)"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "PWT"
+family = "precipitation"
+units = "mm/yr"
+kind = "sum"
+lower = 0.0
+definition = "precipitation total on wet days"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "W"
+family = "precipitation"
+units = "days/yr"
+kind = "count_days"
+lower = 0.0
+upper = 366.0
+definition = "wet-day count"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "PWA"
+family = "precipitation"
+units = "mm/day"
+kind = "magnitude"
+lower = 0.0
+definition = "mean precipitation per wet day"
+mesmerx_family = "normal"
+
+[[indicator]]
+key = "PEXT"
+family = "precipitation"
+units = "mm"
+kind = "sum"
+lower = 0.0
+model_relative = true
+reference_period = [1981, 2010]
+definition = "annual sum of P on days above a per-model 1981-2010 extreme threshold"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "PEXT_rob_ref"
+family = "precipitation"
+units = "mm"
+kind = "sum"
+lower = 0.0
+model_relative = true
+reference_period = [1965, 1994]
+definition = "as PEXT with a per-model 1965-1994 threshold (robustness reference)"
+mesmerx_family = "hurdle"
+
+[[indicator]]
+key = "HW"
+family = "temperature"
+units = "degC day"
+kind = "sum"
+lower = 0.0
+model_relative = true
+reference_period = [1981, 2010]
+definition = "annual sum of TX - tx90 exceedance in >= 5-day warm-season runs, per-model 1981-2010 tx90 (degree-days)"
+mesmerx_family = "hurdle"
+monotone = "increasing"
+
+[[indicator]]
+key = "HW3"
+family = "temperature"
+units = "degC day"
+kind = "sum"
+lower = 0.0
+model_relative = true
+reference_period = [1981, 2010]
+definition = "as HW for >= 3-day runs"
+mesmerx_family = "hurdle"
+monotone = "increasing"
+
+[[indicator]]
+key = "HW_rob_ref"
+family = "temperature"
+units = "degC day"
+kind = "sum"
+lower = 0.0
+model_relative = true
+reference_period = [1965, 1994]
+definition = "as HW with a per-model 1965-1994 tx90 (robustness reference)"
+mesmerx_family = "hurdle"
+monotone = "increasing"
+
+[[indicator]]
+key = "HW3_rob_ref"
+family = "temperature"
+units = "degC day"
+kind = "sum"
+lower = 0.0
+model_relative = true
+reference_period = [1965, 1994]
+definition = "as HW3 with a per-model 1965-1994 tx90 (robustness reference)"
+mesmerx_family = "hurdle"
+monotone = "increasing"
