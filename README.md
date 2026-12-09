@@ -14,7 +14,7 @@ history) and exports them as GAMS models, so integrated assessment models (IAMs)
 indicators inside their solvers.
 
 - Web explorer, no installation needed: <https://tyler.eunice-erc.eu/>
-- Dataset: country indicators of 10 CMIP6 models (ISIMIP3b), see [docs/data.md](docs/data.md)
+- Dataset: country indicators of 10 CMIP6 models (ISIMIP3b), [doi:10.5281/zenodo.25017823](https://doi.org/10.5281/zenodo.25017823); see [docs/data.md](docs/data.md)
 
 ## Install
 
@@ -103,7 +103,7 @@ every configuration option. All opt-in extensions are off by default.
 
 ## Data
 
-The country indicator dataset is archived separately (CC BY 4.0) and downloaded with
+The country indicator dataset is archived on Zenodo ([doi:10.5281/zenodo.25017823](https://doi.org/10.5281/zenodo.25017823), CC BY 4.0) and downloaded with
 `tyler fetch-data`; see [docs/data.md](docs/data.md) and [docs/indicators.md](docs/indicators.md).
 To use your own indicators, build a store with `tyler ingest` from tables in the same layout.
 

@@ -2,53 +2,54 @@
   "schema": 1,
   "record": {
     "title": "TYLER country climate-indicator dataset",
-    "doi": null,
+    "doi": "10.5281/zenodo.25017823",
     "version": "1.0.0",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "url": "https://doi.org/10.5281/zenodo.25017823"
   },
-  "base_url": null,
+  "base_url": "https://zenodo.org/records/25017823/files/",
   "items": {
     "gmt": [
       {
         "name": "tyler_gmt_library.tar.gz",
-        "sha256": null,
-        "size": null
+        "sha256": "1046950c7be00245450abb2bad2bc0e5532f5244a234cfb335c0f730789e82f3",
+        "size": 19538
       }
     ],
     "area": [
       {
         "name": "tyler_store_area.tar",
-        "sha256": null,
-        "size": null
+        "sha256": "62bdab2112612bac147166920d39f28d8345378f69a1e3cbc1db71685e29cf6a",
+        "size": 342855680
       }
     ],
     "popstatic": [
       {
         "name": "tyler_store_popstatic.tar",
-        "sha256": null,
-        "size": null
+        "sha256": "c9fa2cf3a3c7e761918596fbc29d2a5c6b054aebd286663f1da44968cdaf5169",
+        "size": 329512960
       }
     ],
     "raw": [
       {
         "name": "isimip_bins_and_spei_hist_country_area_weight_1850_2014_final.csv.gz",
-        "sha256": null,
-        "size": null
+        "sha256": "9e5bb9356407dbb6285822d2838d48eb13860006d1cf7da866787630c06084dc",
+        "size": 145955231
       },
       {
         "name": "isimip_bins_and_spei_proj_country_area_weight_2015_2100_final.csv.gz",
-        "sha256": null,
-        "size": null
+        "sha256": "7f54f086b5adeab3d7875f35e9f7169d78959f8b9f69198dc4f363553808d1b3",
+        "size": 401235695
       },
       {
         "name": "isimip_bins_and_spei_hist_country_pop_weight_1850_2014_final.csv.gz",
-        "sha256": null,
-        "size": null
+        "sha256": "a3bd88454d4e9033e8e69925a2a57052d7049883472a4f17f64ec6bb8b9fe996",
+        "size": 140857434
       },
       {
         "name": "isimip_bins_and_spei_proj_country_popstatic2015_weight_2015_2100_final.csv.gz",
-        "sha256": null,
-        "size": null
+        "sha256": "80caef814b3a275eeaa5328731ff548d5bb7996182b65cef4d055ae28cd11193",
+        "size": 386557615
       }
     ]
   }

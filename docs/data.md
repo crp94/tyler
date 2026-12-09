@@ -2,7 +2,7 @@
 
 TYLER emulates from an archive of climate-model simulations: the global-mean temperature (GMT) of
 every simulation and annual country-level indicators of the same simulations. The archive is
-published as a separate data record (CC BY 4.0) and downloaded with
+published as a separate data record on Zenodo ([doi:10.5281/zenodo.25017823](https://doi.org/10.5281/zenodo.25017823), CC BY 4.0) and downloaded with
 
 ```bash
 tyler fetch-data                    # default: gmt + area
